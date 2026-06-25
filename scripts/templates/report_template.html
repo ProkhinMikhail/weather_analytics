@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    body {
+        font-family: Helvetica, Arial, sans-serif;
+        margin: 40px;
+        color: #1a1a1a;
+    }
+    h1 {
+        font-size: 22px;
+        border-bottom: 2px solid #2c3e50;
+        padding-bottom: 8px;
+    }
+    h2 {
+        font-size: 16px;
+        margin-top: 30px;
+        color: #2c3e50;
+    }
+    .meta {
+        color: #555;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+    .chart {
+        margin: 15px 0;
+        text-align: center;
+    }
+    .chart img {
+        max-width: 100%;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 6px 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f0f0f0;
+    }
+    .page-break {
+        page-break-before: always;
+    }
+    .empty-note {
+        color: #888;
+        font-size: 12px;
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+
+<h1>{{ title }}</h1>
+<div class="meta">
+    City: {{ city }} &nbsp;|&nbsp;
+    Period: {{ period_from }} — {{ period_to }} &nbsp;|&nbsp;
+    Generated at: {{ generated_at }}
+</div>
+
+{% for section in sections %}
+<h2>{{ section.title }}</h2>
+<div class="chart">
+    <img src="{{ section.chart_image }}" alt="{{ section.title }}">
+</div>
+{% endfor %}
+
+{% if anomalies %}
+<div class="page-break"></div>
+<h2>Detected Anomalies</h2>
+<table>
+    <tr>
+        <th>Date/Time</th>
+        <th>Metric</th>
+        <th>Value</th>
+        <th>Expected</th>
+        <th>Anomaly Type</th>
+    </tr>
+    {% for row in anomalies %}
+    <tr>
+        <td>{{ row.observed_at }}</td>
+        <td>{{ row.metric }}</td>
+        <td>{{ row.value }}</td>
+        <td>{{ row.expected_value }}</td>
+        <td>{{ row.anomaly_type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<h2>Detected Anomalies</h2>
+<p class="empty-note">No anomalies detected for the specified period.</p>
+{% endif %}
+
+{% if forecast %}
+<h2>Forecast{% if forecast_metric_label %}: {{ forecast_metric_label }}{% endif %}</h2>
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Forecast</th>
+        <th>Min</th>
+        <th>Max</th>
+    </tr>
+    {% for row in forecast %}
+    <tr>
+        <td>{{ row.target_date }}</td>
+        <td>{{ row.predicted_value }}</td>
+        <td>{{ row.predicted_min }}</td>
+        <td>{{ row.predicted_max }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% if comparison %}
+<h2>City Comparison</h2>
+<table>
+    <tr>
+        <th>City</th>
+        <th>Avg Temp, °C</th>
+        <th>Min, °C</th>
+        <th>Max, °C</th>
+        <th>Precip, mm</th>
+        <th>Humidity, %</th>
+        <th>Wind, m/s</th>
+        <th>Pressure, hPa</th>
+    </tr>
+    {% for row in comparison %}
+    <tr>
+        <td>{{ row.city }}</td>
+        <td>{{ row.avg_temp }}</td>
+        <td>{{ row.min_temp }}</td>
+        <td>{{ row.max_temp }}</td>
+        <td>{{ row.total_precip_mm }}</td>
+        <td>{{ row.avg_humidity_pct }}</td>
+        <td>{{ row.avg_wind_speed_ms }}</td>
+        <td>{{ row.avg_pressure_hpa }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+</body>
+</html>

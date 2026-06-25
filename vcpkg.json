@@ -1,0 +1,11 @@
+{
+  "name": "weather-analytics",
+  "version": "0.1.0",
+  "dependencies": [
+    "libpqxx",
+    "cpr",
+    "nlohmann-json",
+    "spdlog",
+    "cli11"
+  ]
+}
